@@ -150,7 +150,7 @@ namespace aula_API_2.Controllers
             if (preco <= 0)
                 return BadRequest("Preço inválido.");
 
-            produto.Preco = preco;
+            produto.Preco = (double)preco;
 
             return NoContent();
         }
