@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "aula API 2", "aula API 2.csproj", "{3B7F7B55-CC75-C180-A8E5-CA5E26617D99}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3B7F7B55-CC75-C180-A8E5-CA5E26617D99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B7F7B55-CC75-C180-A8E5-CA5E26617D99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B7F7B55-CC75-C180-A8E5-CA5E26617D99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B7F7B55-CC75-C180-A8E5-CA5E26617D99}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {06985D23-8053-4502-BBF4-F985114C97F6}
+	EndGlobalSection
+EndGlobal
