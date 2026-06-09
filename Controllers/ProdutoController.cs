@@ -38,50 +38,61 @@ namespace aula_API_2.Controllers
             }
         };
 
+
         [HttpGet]
         public IActionResult GetTodos()
         {
             return Ok(produtos);
         }
 
-
         [HttpGet("{id}")]
         public IActionResult GetPorId(int id)
         {
-            var produto = produtos.FirstOrDefault(x => x.Id == id);
+            var produto = produtos.FirstOrDefault(p => p.Id == id);
 
             if (produto == null)
-                return NotFound("Produto não encontrado");
+                return NotFound("Produto não encontrado.");
 
             return Ok(produto);
         }
 
-
         [HttpGet("maior100")]
-        public IActionResult Maior100()
+        public IActionResult GetProdutosMaior100()
         {
-            var lista = produtos.Where(x => x.Preco > 100);
+            var resultado = produtos
+                .Where(p => p.Preco > 100)
+                .ToList();
 
-            return Ok(lista);
+            return Ok(resultado);
         }
 
-
         [HttpGet("buscar")]
-        public IActionResult Buscar(string nome)
+        public IActionResult BuscarPorNome(string nome)
         {
-            var resultado = produtos.Where(x =>
-                x.Nome.Contains(nome,
-                StringComparison.OrdinalIgnoreCase));
+            if (string.IsNullOrWhiteSpace(nome))
+                return BadRequest("Informe um nome para pesquisa.");
+
+            var resultado = produtos
+                .Where(p => p.Nome.Contains(
+                    nome,
+                    StringComparison.OrdinalIgnoreCase))
+                .ToList();
 
             return Ok(resultado);
         }
 
 
         [HttpPost]
-        public IActionResult Adicionar(Produto produto)
+        public IActionResult Adicionar([FromBody] Produto produto)
         {
-            if (string.IsNullOrEmpty(produto.Nome))
-                return BadRequest("Nome obrigatório");
+            if (string.IsNullOrWhiteSpace(produto.Nome))
+                return BadRequest("Nome é obrigatório.");
+
+            if (produto.Preco <= 0)
+                return BadRequest("Preço deve ser maior que zero.");
+
+            if (produtos.Any(p => p.Id == produto.Id))
+                return BadRequest("Já existe um produto com este Id.");
 
             produtos.Add(produto);
 
@@ -94,57 +105,68 @@ namespace aula_API_2.Controllers
 
 
         [HttpPut("{id}")]
-        public IActionResult Atualizar(int id, Produto novo)
+        public IActionResult Atualizar(int id, Produto novoProduto)
         {
-            var produto = produtos.FirstOrDefault(x => x.Id == id);
+            var produto = produtos.FirstOrDefault(p => p.Id == id);
 
             if (produto == null)
-                return NotFound();
+                return NotFound("Produto não encontrado.");
 
-            produto.Nome = novo.Nome;
-            produto.Preco = novo.Preco;
-            produto.Estoque = novo.Estoque;
+            produto.Nome = novoProduto.Nome;
+            produto.Preco = novoProduto.Preco;
+            produto.Estoque = novoProduto.Estoque;
 
             return NoContent();
         }
 
-
         [HttpPut("{id}/nome")]
-        public IActionResult AlterarNome(int id, string nome)
+        public IActionResult AlterarNome(
+            int id,
+            [FromQuery] string nome)
         {
-            var produto = produtos.FirstOrDefault(x => x.Id == id);
+            var produto = produtos.FirstOrDefault(p => p.Id == id);
 
             if (produto == null)
-                return NotFound();
+                return NotFound("Produto não encontrado.");
+
+            if (string.IsNullOrWhiteSpace(nome))
+                return BadRequest("Nome inválido.");
 
             produto.Nome = nome;
 
             return NoContent();
         }
 
-
         [HttpPut("{id}/preco")]
-        public IActionResult AlterarPreco(int id, decimal preco)
+        public IActionResult AlterarPreco(
+            int id,
+            [FromQuery] decimal preco)
         {
-            var produto = produtos.FirstOrDefault(x => x.Id == id);
+            var produto = produtos.FirstOrDefault(p => p.Id == id);
 
             if (produto == null)
-                return NotFound();
+                return NotFound("Produto não encontrado.");
+
+            if (preco <= 0)
+                return BadRequest("Preço inválido.");
 
             produto.Preco = preco;
 
             return NoContent();
         }
 
-
-
         [HttpPut("{id}/estoque")]
-        public IActionResult AlterarEstoque(int id, int estoque)
+        public IActionResult AlterarEstoque(
+            int id,
+            [FromQuery] int estoque)
         {
-            var produto = produtos.FirstOrDefault(x => x.Id == id);
+            var produto = produtos.FirstOrDefault(p => p.Id == id);
 
             if (produto == null)
-                return NotFound();
+                return NotFound("Produto não encontrado.");
+
+            if (estoque < 0)
+                return BadRequest("Estoque inválido.");
 
             produto.Estoque = estoque;
 
@@ -154,10 +176,10 @@ namespace aula_API_2.Controllers
         [HttpDelete("{id}")]
         public IActionResult Excluir(int id)
         {
-            var produto = produtos.FirstOrDefault(x => x.Id == id);
+            var produto = produtos.FirstOrDefault(p => p.Id == id);
 
             if (produto == null)
-                return NotFound();
+                return NotFound("Produto não encontrado.");
 
             produtos.Remove(produto);
 
@@ -167,6 +189,9 @@ namespace aula_API_2.Controllers
         [HttpDelete]
         public IActionResult Limpar()
         {
+            if (!produtos.Any())
+                return NotFound("A lista já está vazia.");
+
             produtos.Clear();
 
             return NoContent();
