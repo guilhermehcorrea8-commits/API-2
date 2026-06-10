@@ -22,5 +22,11 @@ namespace aula_API_2.Controllers
         {
             return Ok(times);
         }
+        [HttpPost]
+        public IActionResult Post(Time time)
+        {
+            times.Add(time);
+            return Ok(time);
+        }
     }
 }

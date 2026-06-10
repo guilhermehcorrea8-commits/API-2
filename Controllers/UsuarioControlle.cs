@@ -21,5 +21,10 @@ namespace aula_API_2.Controllers
 
             return Ok(usuario);
         }
+        [HttpPost]
+        public IActionResult Post([FromBody]dynamic usuario)
+        {
+            return Ok(usuario);
+        }
     }
 }

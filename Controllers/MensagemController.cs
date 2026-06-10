@@ -15,5 +15,10 @@ namespace aula_API_2.Controllers
         {
             return Ok("Bem-vindo à API .NET 8.");
         }
+        [HttpPost]
+        public IActionResult Post([FromBody]string mensagem)
+        {
+            return Ok(mensagem);
+        }
     }
 }

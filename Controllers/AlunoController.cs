@@ -22,5 +22,11 @@ namespace aula_API_2.Controllers
         {
             return Ok(alunos);
         }
+        [HttpPost]
+        public IActionResult post(Aluno aluno)
+        {
+            alunos.Add(aluno);
+            return Ok(aluno);
+        }
     }
 }

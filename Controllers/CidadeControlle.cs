@@ -15,5 +15,10 @@ namespace aula_API_2.Controllers
         {
             return Ok("Caxias do Sul");
         }
+           [HttpPost]
+        public IActionResult Post([FromBody]string cidade)
+        {
+            return Ok(cidade);
+        }
     }
 }
